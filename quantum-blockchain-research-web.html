@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riset Komputer Kuantum &amp; Dampak Blockchain (Desember 2026) &mdash; Fahmi</title>
+    <meta name="author" content="Fahmi | Independent Researcher">
+    <meta name="description" content="Laporan interaktif mengenai komputer kuantum, risiko kriptografi blockchain, Bitcoin, DeFi, dan mitigasi pasca-kuantum.">
+    <meta name="theme-color" content="#0B1120">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F0F4F8;
+            color: #0F172A;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 310px;
+            max-height: 380px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .plotly-container {
+            position: relative;
+            width: 100%;
+            max-width: 720px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 360px;
+            max-height: 420px;
+        }
+        .glass-nav {
+            background: rgba(11, 17, 32, 0.92);
+            backdrop-filter: blur(12px);
+        }
+        .gradient-hero {
+            background: linear-gradient(135deg, #0B1120 0%, #1E1B4B 50%, #0369A1 100%);
+        }
+        .card-elevated {
+            background: #FFFFFF;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+            border: 1px solid #E2E8F0;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-elevated:hover {
+            box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.14);
+            transform: translateY(-2px);
+        }
+        html { scroll-padding-top: 5.5rem; }
+        #readingProgress { position: fixed; inset: 0 auto auto 0; height: 3px; width: 0; z-index: 100; background: linear-gradient(90deg,#22d3ee,#6366f1); }
+        .mobile-menu { display: none; }
+        .mobile-menu.open { display: block; }
+        .mobile-menu a { display:block; padding:.7rem 1rem; border-radius:.65rem; color:#cbd5e1; }
+        .mobile-menu a:hover { background:rgba(148,163,184,.12); color:#67e8f9; }
+        @media print {
+            nav, #readingProgress, #backToTop, .no-print { display:none !important; }
+            body { background:#fff !important; }
+            .card-elevated { box-shadow:none !important; break-inside:avoid; }
+            main { padding-top:1rem !important; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-white">
+    <div id="readingProgress" aria-hidden="true"></div>
+
+    <nav class="glass-nav sticky top-0 z-50 text-white border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl">⚛️</span>
+                    <span class="font-extrabold tracking-tight text-lg bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+                        QUANTUM &times; BLOCKCHAIN 2026
+                    </span>
+                </div>
+                <div class="hidden md:flex items-center space-x-5 text-sm font-medium text-slate-300">
+                    <a href="#berita" class="hover:text-cyan-400 transition">Berita</a>
+                    <a href="#qday" class="hover:text-cyan-400 transition">Radar Q-Day</a>
+                    <a href="#bitcoin" class="hover:text-cyan-400 transition">Bitcoin</a>
+                    <a href="#simulator" class="hover:text-cyan-400 transition">Simulator</a>
+                    <a href="#ekosistem" class="hover:text-cyan-400 transition">Ekosistem</a>
+                    <a href="#mitigasi" class="hover:text-cyan-400 transition">Mitigasi</a>
+                    <button onclick="window.print()" class="ml-2 rounded-lg border border-slate-600 px-3 py-2 text-xs hover:bg-slate-800">Cetak / PDF</button>
+                </div>
+                <button id="mobileMenuToggle" class="md:hidden rounded-lg border border-slate-700 px-3 py-2 text-sm" aria-expanded="false" aria-controls="mobileMenu">☰ Menu</button>
+            </div>
+            <div id="mobileMenu" class="mobile-menu md:hidden pb-4">
+                <a href="#berita">Berita Des 2026</a><a href="#qday">Radar Q-Day</a>
+                <a href="#bitcoin">Dampak Bitcoin</a><a href="#simulator">Simulator PQC</a>
+                <a href="#ekosistem">Ekosistem &amp; DeFi</a><a href="#mitigasi">Mitigasi</a>
+                <button onclick="window.print()" class="mt-2 w-full text-left rounded-lg border border-slate-700 px-4 py-2 text-sm">Cetak / Simpan PDF</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="gradient-hero text-white py-14 px-4 sm:px-6 lg:px-8 border-b border-cyan-900/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-wrap items-center gap-3 mb-6">
+                <span class="inline-flex items-center space-x-2 bg-cyan-500/20 border border-cyan-400/30 rounded-full px-4 py-1.5 text-xs font-semibold text-cyan-300">
+                    <span>📡 INDEPENDENT RESEARCH REPORT</span>
+                    <span>&bull;</span>
+                    <span>EDISI DESEMBER 2026</span>
+                </span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-4xl mb-5">
+                Komputer Kuantum, Kejutan Kebijakan AS, dan Masa Depan Keamanan <span class="text-cyan-400">Bitcoin &amp; Blockchain</span>
+            </h1>
+
+            <p class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed mb-7">
+                Per Desember 2026, belum ada komputer kuantum yang sanggup menembus kriptografi blockchain publik. Namun, peringatan darurat NSA (PP-26-4956), terobosan algoritma Shor oleh Google Quantum AI, dan koreksi tajam pasar kripto telah menggeser ancaman kuantum menjadi faktor risiko utama industri aset digital.
+            </p>
+
+            <div class="bg-slate-950/60 border border-cyan-500/30 rounded-xl p-4 sm:p-5 mb-10 max-w-4xl">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                    <div>
+                        <span class="text-slate-400 uppercase tracking-wider font-semibold block mb-1">Author</span>
+                        <span class="text-white font-bold text-sm">Fahmi | Independent Researcher</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 uppercase tracking-wider font-semibold block mb-1">Affiliation</span>
+                        <span class="text-cyan-300 font-bold text-sm">Independent Research</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 uppercase tracking-wider font-semibold block mb-1">Document Type</span>
+                        <span class="text-white font-bold text-sm">Independent Research Report</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 uppercase tracking-wider font-semibold block mb-1">Copyright</span>
+                        <span class="text-slate-200 font-semibold text-sm">&copy; 2026 Fahmi. All Rights Reserved.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-slate-900/80 border border-slate-700/80 rounded-xl p-5">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-rose-400 mb-1">Guncangan Pasar Des 2026</div>
+                    <div class="text-3xl font-extrabold text-white">-21% <span class="text-sm font-normal text-slate-400">(36 Jam)</span></div>
+                    <p class="text-xs text-slate-400 mt-2">BTC jatuh ke $41.679 setelah Advisory NSA PP-26-4956 &amp; pernyataan 8 raksasa teknologi (2 Des 2026).</p>
+                </div>
+                <div class="bg-slate-900/80 border border-slate-700/80 rounded-xl p-5">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-1">Estimasi Baru Shor (2026)</div>
+                    <div class="text-3xl font-extrabold text-white">&lt;1.450 <span class="text-sm font-normal text-slate-400">Qubit Logis</span></div>
+                    <p class="text-xs text-slate-400 mt-2">Riset Google Quantum AI memangkas kebutuhan fisik secp256k1 20x lipat menjadi &lt;500.000 qubit.</p>
+                </div>
+                <div class="bg-slate-900/80 border border-slate-700/80 rounded-xl p-5">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">Suplai BTC Terekspos</div>
+                    <div class="text-3xl font-extrabold text-white">~31,2% <span class="text-sm font-normal text-slate-400">(6,04–6,91 Jt)</span></div>
+                    <p class="text-xs text-slate-400 mt-2">Kunci publik sudah terlihat on-chain akibat P2PK era Satoshi, Taproot, dan address reuse.</p>
+                </div>
+                <div class="bg-slate-900/80 border border-slate-700/80 rounded-xl p-5">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-1">Jendela Konsensus Q-Day</div>
+                    <div class="text-3xl font-extrabold text-white">2030–2040</div>
+                    <p class="text-xs text-slate-400 mt-2">Survei Global Risk Institute menempatkan probabilitas 28%–49% pada 2035 &amp; 51%–70% pada 2040.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+        <section id="berita" class="space-y-6">
+            <div class="border-l-4 border-cyan-600 pl-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-cyan-700">Bagian 01 &bull; Lanskap Berita &amp; Perangkat Keras</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Kronologi Kejutan Desember 2026 &amp; Perlombaan Perangkat Keras</h2>
+                <p class="text-slate-600 mt-2 max-w-4xl leading-relaxed">
+                    Sepanjang 2025 hingga akhir 2026, riset kuantum bergeser dari perlombaan jumlah qubit mentah menuju pembuktian koreksi kesalahan (QEC). Ketegangan memuncak pada awal Desember 2026 ketika sinyal regulasi keamanan nasional AS bertabrakan dengan posisi pasar kripto yang sarat leverage.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="card-elevated p-6 lg:col-span-1 flex flex-col justify-between bg-gradient-to-b from-white to-slate-50">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 bg-rose-100 text-rose-700 text-xs font-bold rounded-full">⚡ FLASH CRASH DES 2026</span>
+                            <span class="text-xs text-slate-500 font-semibold">2–6 Des 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-3">Anatomi Kepanikan Pasar Kripto</h3>
+                        <ol class="relative border-l-2 border-cyan-500 ml-3 space-y-4 text-sm">
+                            <li class="pl-4">
+                                <span class="font-bold text-slate-900 block">2 Des 2026: Advisory NSA PP-26-4956</span>
+                                <span class="text-slate-600 text-xs">NSA memerintahkan inventarisasi kriptografi segera &amp; migrasi CNSA 2.0, disusul pernyataan bersama Google, Microsoft, Apple, Amazon, OpenAI &amp; Anthropic.</span>
+                            </li>
+                            <li class="pl-4">
+                                <span class="font-bold text-rose-600 block">3–4 Des 2026: BTC Turun ke $41.679</span>
+                                <span class="text-slate-600 text-xs">Harga turun 21% dalam 36 jam (26% kumulatif), arus keluar futures $3,83 miliar, kapitalisasi pasar tergerus $100M–$200M.</span>
+                            </li>
+                            <li class="pl-4">
+                                <span class="font-bold text-amber-600 block">Rotasi ke Emas &amp; Token PQ</span>
+                                <span class="text-slate-600 text-xs">Emas menembus $3.700/oz (+5%), sementara 5 token tahan kuantum melonjak &gt;150% dan Zcash menguat.</span>
+                            </li>
+                            <li class="pl-4">
+                                <span class="font-bold text-emerald-700 block">Klarifikasi NSA, CISA &amp; ONCD</span>
+                                <span class="text-slate-600 text-xs">Ditegaskan tidak ada peretasan aktif terhadap Bitcoin; kepanikan dipicu misinterpretasi teknis dan risiko harvest-now, decrypt-later.</span>
+                            </li>
+                        </ol>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-200 text-xs text-slate-500">
+                        <strong>Catatan Teknis:</strong> Riset lattice Anthropic yang terbit beberapa hari sebelumnya tetap membutuhkan komputer kuantum berskala masif yang belum eksis.
+                    </div>
+                </div>
+
+                <div class="card-elevated p-6 lg:col-span-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h3 class="text-lg font-bold text-slate-900">Perbandingan Tonggak Perangkat Keras Kuantum (2025–2026)</h3>
+                        <span class="text-xs font-semibold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Status: Era QEC Awal</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-4">
+                        Meskipun perusahaan teknologi melaporkan rekor fidelitas dan klaim <em>quantum advantage</em>, mesin komersial akhir 2026 masih beroperasi pada puluhan qubit logis—terpaut beberapa orde besaran dari ambang batas pemecahan enkripsi.
+                    </p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase">
+                                    <th class="py-3 px-3 font-bold">Pengembang</th>
+                                    <th class="py-3 px-3 font-bold">Sistem &amp; Waktu</th>
+                                    <th class="py-3 px-3 font-bold">Spesifikasi Kunci</th>
+                                    <th class="py-3 px-3 font-bold">Catatan Verifikasi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-3 font-bold text-blue-700">Google Quantum AI</td>
+                                    <td class="py-3 px-3">Willow (Okt 2025 &amp; Okt 2026)</td>
+                                    <td class="py-3 px-3">105 qubit superkonduktor; kesalahan T-state 40x lebih rendah (fidelitas 99,99%).</td>
+                                    <td class="py-3 px-3 text-slate-600">Terbit di <em>Nature/Science</em>; baru mendemonstrasikan 1 qubit logis jarak-7.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-3 font-bold text-indigo-700">Quantinuum</td>
+                                    <td class="py-3 px-3">Helios (Nov 2025 &amp; Okt 2026)</td>
+                                    <td class="py-3 px-3">98 qubit fisik trapped-ion, 48 qubit logis; fidelitas logis 99,9995%.</td>
+                                    <td class="py-3 px-3 text-slate-600">Target mesin <em>fault-tolerant</em> Apollo tetap pada tahun 2029.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-3 font-bold text-cyan-700">IBM</td>
+                                    <td class="py-3 px-3">Nighthawk r3 (Nov 2026)</td>
+                                    <td class="py-3 px-3">520 qubit (rencana 1.040 qubit di 2027); 3 klaim advantage di Heron.</td>
+                                    <td class="py-3 px-3 text-slate-600">Klaim Juli 2026 masih preprint &amp; error-detected; target Starling 2029.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-3 font-bold text-sky-700">IonQ</td>
+                                    <td class="py-3 px-3">Superion 256 (Sep 2026)</td>
+                                    <td class="py-3 px-3">Sistem trapped-ion 256 qubit (kirim 2027); pendapatan Q2 $80,1 juta.</td>
+                                    <td class="py-3 px-3 text-slate-600">Memimpin pendapatan komersial publik di sektor komputasi kuantum.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-3 font-bold text-slate-700">Microsoft</td>
+                                    <td class="py-3 px-3">Majorana 2 (Sep 2026)</td>
+                                    <td class="py-3 px-3">Penyerahan prototipe qubit topologis ke program pengujian DARPA.</td>
+                                    <td class="py-3 px-3 text-slate-600">Pendekatan topologis masih menunggu verifikasi fisik independen DARPA.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="qday" class="space-y-6">
+            <div class="border-l-4 border-indigo-600 pl-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-indigo-700">Bagian 02 &bull; Analisis Matematis &amp; Konsensus Pakar</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Shor vs Grover: Mengapa Tanda Tangan Rentan, Tetapi Mining Aman</h2>
+                <p class="text-slate-600 mt-2 max-w-4xl leading-relaxed">
+                    Ancaman kuantum terhadap blockchain terbelah tajam. Fungsi hash <em>Proof-of-Work</em> (SHA-256) hanya mengalami pelemahan kuadratik melalui algoritma Grover (keamanan 256-bit menjadi 128-bit efektif yang mustahil ditembus), sedangkan tanda tangan kurva eliptik (<code>secp256k1</code>, <code>Ed25519</code>, <code>BLS12-381</code>) rentan secara eksponensial terhadap algoritma Shor.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="card-elevated p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-slate-900">Jalur Konvergensi: Penurunan Estimasi Shor vs Qubit Aktual</h3>
+                            <span class="text-xs font-bold px-2.5 py-1 bg-cyan-100 text-cyan-800 rounded">Skala Logaritmik</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Terobosan optimasi sirkuit pada 2025–2026 menurunkan kebutuhan fisik algoritma Shor dari 317 juta qubit (2021) menjadi di bawah 500.000 qubit (Google 2026), mempersempit jarak dengan pertumbuhan mesin kuantum.
+                        </p>
+                        <div id="plotlyTrajectory" class="plotly-container"></div>
+                    </div>
+                    <div class="mt-4 bg-blue-50 border border-blue-200 rounded-lg p-3 text-xs text-blue-900">
+                        <strong>Intisari Data:</strong> Desain 19.397 qubit milik IonQ (Sep 2026) membutuhkan ~25,7 hari per kunci, sedangkan arsitektur superkonduktor &lt;500.000 qubit milik Google dapat memecahkan kunci dalam 18–23 menit.
+                    </div>
+                </div>
+
+                <div class="card-elevated p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-slate-900">Konsensus Pakar: Kapan Q-Day (CRQC) Tiba?</h3>
+                            <span class="text-xs font-bold px-2.5 py-1 bg-indigo-100 text-indigo-800 rounded">Global Risk Institute</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Survei terhadap 26 pembangun komputer kuantum terkemuka (terbit Maret 2026) menunjukkan risiko rendah hingga 2030, namun melonjak tajam pada jendela 2033–2040.
+                        </p>
+                        <div class="chart-container">
+                            <canvas id="qdaySurveyChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 bg-indigo-50 border border-indigo-200 rounded-lg p-3 text-xs text-indigo-900">
+                        <strong>Intisari Data:</strong> Tenggat migrasi 2029–2035 dari NIST, Google, dan Gedung Putih bersifat defensif agar pembaruan kriptografi selesai sebelum probabilitas CRQC mendekati 50%.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bitcoin" class="space-y-6">
+            <div class="border-l-4 border-amber-500 pl-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Bagian 03 &bull; Eksposur On-Chain &amp; Tata Kelola Bitcoin</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">6,04 hingga 6,91 Juta BTC Terekspos &amp; Dilema Pembekuan Koin</h2>
+                <p class="text-slate-600 mt-2 max-w-4xl leading-relaxed">
+                    Sekitar sepertiga suplai Bitcoin saat ini memiliki kunci publik yang sudah terlihat secara terbuka di buku besar (<em>at-rest exposure</em>), menjadikannya target serangan jangka panjang begitu mesin kuantum siap, sementara sisanya hanya rentan pada jendela konfirmasi <em>mempool</em> saat dibelanjakan.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="card-elevated p-6 lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Komposisi Pasokan Bitcoin (Glassnode Okt 2026)</h3>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Dari 31,2% suplai beredar yang terekspos, mayoritas berasal dari praktik <em>address reuse</em> operasional (termasuk 1,79 juta BTC saldo bursa), bukan koin era Satoshi.
+                        </p>
+                        <div class="chart-container">
+                            <canvas id="btcExposureChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-950">
+                        <strong>Temuan Kunci:</strong> Paparan operasional (21,6%) dapat dihilangkan hari ini dengan memindahkan dana ke alamat SegWit (<code>bc1q</code>) baru tanpa perlu menunggu perubahan protokol.
+                    </div>
+                </div>
+
+                <div class="card-elevated p-6 lg:col-span-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="text-lg font-bold text-slate-900">Simulator Risiko Tipe Alamat Bitcoin</h3>
+                            <span class="text-xs font-semibold text-cyan-700 bg-cyan-50 border border-cyan-200 px-3 py-1 rounded-full">Klik Tipe Alamat untuk Inspeksi</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Pilih format alamat di bawah ini untuk membandingkan kerentanan <em>at-rest</em> (saat koin diam) terhadap risiko jendela <em>mempool</em> (saat transaksi menunggu konfirmasi blok, di mana 31% blok memakan waktu &gt;12 menit).
+                        </p>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-5" id="addressButtons">
+                            <button type="button" data-addr="p2pk" class="addr-btn text-left p-3 rounded-lg border-2 border-rose-500 bg-rose-50 transition">
+                                <div class="text-xs font-extrabold text-rose-700">P2PK (Legacy)</div>
+                                <div class="text-[11px] text-slate-600">Era Satoshi (~1,72 Jt BTC)</div>
+                            </button>
+                            <button type="button" data-addr="p2pkh_reused" class="addr-btn text-left p-3 rounded-lg border border-slate-200 hover:border-amber-400 bg-white transition">
+                                <div class="text-xs font-extrabold text-slate-800">P2PKH / SegWit Reused</div>
+                                <div class="text-[11px] text-slate-600">Alamat Dipakai Ulang</div>
+                            </button>
+                            <button type="button" data-addr="p2tr" class="addr-btn text-left p-3 rounded-lg border border-slate-200 hover:border-amber-400 bg-white transition">
+                                <div class="text-xs font-extrabold text-slate-800">Taproot (bc1p...)</div>
+                                <div class="text-[11px] text-slate-600">Schnorr Key-Path</div>
+                            </button>
+                            <button type="button" data-addr="p2wpkh" class="addr-btn text-left p-3 rounded-lg border border-slate-200 hover:border-cyan-400 bg-white transition">
+                                <div class="text-xs font-extrabold text-slate-800">SegWit Baru (bc1q...)</div>
+                                <div class="text-[11px] text-slate-600">Belum Pernah Kirim</div>
+                            </button>
+                            <button type="button" data-addr="p2mr" class="addr-btn text-left p-3 rounded-lg border border-slate-200 hover:border-emerald-400 bg-white transition">
+                                <div class="text-xs font-extrabold text-slate-800">Draf BIP-360 (P2MR)</div>
+                                <div class="text-[11px] text-slate-600">Pay-to-Merkle-Root</div>
+                            </button>
+                            <button type="button" data-addr="p2mr_pqc" class="addr-btn text-left p-3 rounded-lg border border-slate-200 hover:border-emerald-400 bg-white transition">
+                                <div class="text-xs font-extrabold text-slate-800">P2MR + Tanda Tangan PQ</div>
+                                <div class="text-[11px] text-slate-600">Target Akhir Migrasi</div>
+                            </button>
+                        </div>
+
+                        <div id="addressDetailBox" class="bg-slate-900 text-white rounded-xl p-5 border border-slate-700">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <h4 id="addrTitle" class="text-base sm:text-lg font-bold text-rose-400">P2PK (Pay-to-Public-Key) &mdash; Paparan Struktural Tinggi</h4>
+                                <span id="addrBadge" class="px-3 py-1 text-xs font-bold rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40">RISIKO AT-REST: TINGGI</span>
+                            </div>
+                            <p id="addrDesc" class="text-sm text-slate-300 leading-relaxed mb-4">
+                                Format asli Bitcoin tahun 2009–2010 yang menanamkan kunci publik mentah secara langsung di dalam output transaksi. Sekitar 1,72 juta BTC (termasuk koin penambang awal era Satoshi) berada di sini dan dapat diserang tanpa batas waktu begitu CRQC tersedia.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                                <div class="bg-slate-800 p-3 rounded-lg">
+                                    <span class="text-slate-400 block">Status Kunci Publik</span>
+                                    <strong id="addrPubkey" class="text-rose-300">Terbuka Permanen On-Chain</strong>
+                                </div>
+                                <div class="bg-slate-800 p-3 rounded-lg">
+                                    <span class="text-slate-400 block">Jendela Serangan</span>
+                                    <strong id="addrWindow" class="text-white">Tak Terbatas (At-Rest)</strong>
+                                </div>
+                                <div class="bg-slate-800 p-3 rounded-lg">
+                                    <span class="text-slate-400 block">Rekomendasi Aksi</span>
+                                    <strong id="addrAction" class="text-cyan-300">Pindahkan ke bc1q Baru</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 bg-slate-100 border border-slate-200 rounded-lg p-3 text-xs text-slate-700">
+                        <strong>Kontroversi BIP-361:</strong> Proposal Jameson Lopp dkk. (Maret 2026) untuk membekukan koin rentan lama memicu perdebatan keras soal hak milik; pengembang kini memprioritaskan draf teknis <strong>BIP-360 (P2MR)</strong> dan penghentian <em>address reuse</em>.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="simulator" class="space-y-6">
+            <div class="border-l-4 border-cyan-600 pl-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-cyan-700">Bagian 04 &bull; Beban Kapasitas Blok &amp; Trade-Off Algoritma</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Simulator Dampak Tanda Tangan Pasca-Kuantum pada Jaringan Bitcoin</h2>
+                <p class="text-slate-600 mt-2 max-w-4xl leading-relaxed">
+                    Kunci publik dan tanda tangan standar NIST PQC berukuran 15 hingga 75 kali lebih besar dibandingkan ECDSA. Di bawah batas berat blok SegWit 4.000.000 Weight Units (WU), adopsi PQC akan memangkas kapasitas transaksi per detik (TPS) secara signifikan dan memperpanjang durasi migrasi ~190 juta UTXO aktif.
+                </p>
+            </div>
+
+            <div class="card-elevated p-6 sm:p-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 space-y-5">
+                        <div>
+                            <label for="pqcSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                                1. Pilih Kandidat Skema Kriptografi
+                            </label>
+                            <select id="pqcSelect" class="w-full rounded-xl border-2 border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-900 focus:border-cyan-600 focus:outline-none">
+                                <option value="ecdsa">ECDSA (secp256k1 &mdash; Baseline Saat Ini)</option>
+                                <option value="schnorr">Schnorr (BIP-340 Taproot)</option>
+                                <option value="shrincs">SHRINCS (Draf Blockstream Stateful Hash)</option>
+                                <option value="falcon" selected>FN-DSA / Falcon-512 (Draf FIPS 206)</option>
+                                <option value="mldsa44">ML-DSA-44 (FIPS 204 &mdash; NIST Level 2)</option>
+                                <option value="mldsa65">ML-DSA-65 (FIPS 204 &mdash; NIST Level 3)</option>
+                                <option value="slhdsa">SLH-DSA-128s (FIPS 205 &mdash; Hash Murni)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="allocSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                                2. Alokasi Ruang Blok untuk Migrasi 190 Jt UTXO
+                            </label>
+                            <select id="allocSelect" class="w-full rounded-xl border-2 border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-900 focus:border-cyan-600 focus:outline-none">
+                                <option value="1">100% Kapasitas Blok (Skenario Darurat)</option>
+                                <option value="0.5">50% Kapasitas Blok (Migrasi Cepat)</option>
+                                <option value="0.25" selected>25% Kapasitas Blok (Operasional Normal)</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-2">
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                                <div class="text-xs text-slate-500 font-semibold">Total Witness (PubKey+Sig)</div>
+                                <div id="simWitness" class="text-2xl font-extrabold text-slate-900 mt-1">1.563 B</div>
+                                <div id="simRatio" class="text-xs font-bold text-cyan-700 mt-0.5">15,0x vs ECDSA</div>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                                <div class="text-xs text-slate-500 font-semibold">Estimasi TPS Maksimum</div>
+                                <div id="simTps" class="text-2xl font-extrabold text-indigo-700 mt-1">3,33 TPS</div>
+                                <div id="simTxBlock" class="text-xs font-bold text-slate-600 mt-0.5">1.997 Tx / Blok</div>
+                            </div>
+                            <div class="bg-slate-900 text-white rounded-xl p-4 col-span-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs text-slate-400 font-semibold">Estimasi Durasi Migrasi 190 Juta UTXO</span>
+                                    <span id="simDays" class="text-xl font-extrabold text-amber-400">264 Hari</span>
+                                </div>
+                                <p id="simNote" class="text-xs text-slate-300 mt-2">
+                                    Falcon-512 menghasilkan tanda tangan PQ paling ringkas (666 B), tetapi aritmetika floating-point-nya rumit diimplementasikan secara aman pada hardware wallet.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <h3 class="text-base font-bold text-slate-900 mb-2">Perbandingan Kapasitas TPS Maksimum per Skema (Batas 4M WU)</h3>
+                        <p class="text-xs text-slate-500 mb-4">
+                            Pemodelan transaksi standar 1-input 2-output (110 byte non-witness = 440 WU + 1 WU/byte witness) dengan waktu blok rata-rata 600 detik.
+                        </p>
+                        <div class="chart-container">
+                            <canvas id="pqcThroughputChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ekosistem" class="space-y-6">
+            <div class="border-l-4 border-rose-600 pl-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-rose-700">Bagian 05 &bull; Ekosistem Smart Contract, DeFi &amp; Kesiapan Rantai</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Risiko Sistemik Multisig Admin, Jembatan, dan Peta Kesiapan Blockchain</h2>
+                <p class="text-slate-600 mt-2 max-w-4xl leading-relaxed">
+                    Di ekosistem <em>smart contract</em>, penyerang kuantum tidak perlu meretas jutaan dompet ritel jika satu kunci admin multisig pada penerbit <em>stablecoin</em>, jembatan lintas rantai, atau <em>oracle</em> dapat diambil alih. Di saat yang sama, kecepatan migrasi tiap jaringan blockchain sangat bervariasi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="card-elevated p-6 lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Asimetri Risiko Lapisan Infrastruktur Kripto</h3>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Skor dampak sistemik (skala 1–10) berdasarkan konsentrasi nilai pada satu kunci (<em>single point of failure</em>) dan fondasi matematika yang digunakan.
+                        </p>
+                        <div class="chart-container">
+                            <canvas id="systemicRiskChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 bg-rose-50 border border-rose-200 rounded-lg p-3 text-xs text-rose-950">
+                        <strong>Contoh Nyata (QRIndex):</strong> Protokol RWA Ondo Finance tercatat memiliki ~$3,75 miliar TVL (termasuk ~$1,85 miliar pada satu multisig 4-of-7) yang masih bertumpu pada kunci ECDSA terekspos tanpa timelock.
+                    </div>
+                </div>
+
+                <div class="card-elevated p-6 lg:col-span-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Matriks Kesiapan Jaringan Blockchain (Des 2026)</h3>
+                            <div class="flex space-x-1.5 text-xs">
+                                <button type="button" data-filter="all" class="chain-filter px-3 py-1 rounded-full font-bold bg-slate-900 text-white">Semua</button>
+                                <button type="button" data-filter="mainnet" class="chain-filter px-3 py-1 rounded-full font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Mainnet</button>
+                                <button type="button" data-filter="testnet" class="chain-filter px-3 py-1 rounded-full font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Testnet/Devnet</button>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase">
+                                        <th class="py-2.5 px-3 font-bold">Jaringan</th>
+                                        <th class="py-2.5 px-3 font-bold">Status</th>
+                                        <th class="py-2.5 px-3 font-bold">Skema PQC</th>
+                                        <th class="py-2.5 px-3 font-bold">Arsitektur &amp; Target</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="chainTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm">
+                                    <tr data-status="mainnet" class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-3 font-bold text-slate-900">QRL &amp; Mochimo</td>
+                                        <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">Mainnet Asli</span></td>
+                                        <td class="py-2.5 px-3 font-medium">XMSS / WOTS+</td>
+                                        <td class="py-2.5 px-3 text-slate-600">Berbasis hash murni sejak rilis tanpa kurva eliptik.</td>
+                                    </tr>
+                                    <tr data-status="mainnet" class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-3 font-bold text-slate-900">Algorand</td>
+                                        <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">Mainnet (Agt 2026)</span></td>
+                                        <td class="py-2.5 px-3 font-medium">Falcon-1024</td>
+                                        <td class="py-2.5 px-3 text-slate-600">Akun opt-in, State Proofs, dan rotasi kunci (rekeying).</td>
+                                    </tr>
+                                    <tr data-status="mainnet" class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-3 font-bold text-slate-900">NEAR &amp; Stellar</td>
+                                        <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">Mainnet (Jul–Nov 2026)</span></td>
+                                        <td class="py-2.5 px-3 font-medium">ML-DSA-44/65/87</td>
+                                        <td class="py-2.5 px-3 text-slate-600">NEAR: kunci PQ tanpa ganti alamat; Stellar: CAP-87 kontrak pintar.</td>
+                                    </tr>
+                                    <tr data-status="mainnet" class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-3 font-bold text-slate-900">Starknet</td>
+                                        <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">Mainnet (Jul 2026)</span></td>
+                                        <td class="py-2.5 px-3 font-medium">Falcon-512 + STARKs</td>
+                                        <td class="py-2.5 px-3 text-slate-600">Bukti ZK-STARK sudah tahan kuantum; transfer akun eksperimental aktif.</td>
+                                    </tr>
+                                    <tr data-status="testnet" class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-3 font-bold text-slate-900">Solana</td>
+                                        <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-cyan-100 text-cyan-800 text-xs font-bold">Prototipe 18.5k TPS</span></td>
+                                        <td class="py-2.5 px-3 font-medium">Falcon-512 + Hash</td>
+                                        <td class="py-2.5 px-3 text-slate-600">Target recovery keys Mar 2027; konsensus Quantumglow akhir 2027.</td>
+                                    </tr>
+                                    <tr data-status="testnet" class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-3 font-bold text-slate-900">Ethereum</td>
+                                        <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-xs font-bold">Devnet Mingguan</span></td>
+                                        <td class="py-2.5 px-3 font-medium">leanXMSS &amp; leanVM</td>
+                                        <td class="py-2.5 px-3 text-slate-600">EIP-8141 Account Abstraction (2027); target inti Lean Ethereum ~2029.</td>
+                                    </tr>
+                                    <tr data-status="testnet" class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-3 font-bold text-slate-900">Sui, TRON &amp; Polygon</td>
+                                        <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-cyan-100 text-cyan-800 text-xs font-bold">Testnet / Devnet</span></td>
+                                        <td class="py-2.5 px-3 font-medium">ML-DSA-65 / FN-DSA</td>
+                                        <td class="py-2.5 px-3 text-slate-600">Sui target Q1 2027; Stacks uji brankas Lamport untuk sBTC.</td>
+                                    </tr>
+                                    <tr data-status="testnet" class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-3 font-bold text-slate-900">Bitcoin</td>
+                                        <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">Draf BIP-360</span></td>
+                                        <td class="py-2.5 px-3 font-medium">P2MR + SHRINCS/PQC</td>
+                                        <td class="py-2.5 px-3 text-slate-600">Aktivasi mainnet diperkirakan paling cepat tahun 2028.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="mt-4 bg-slate-100 border border-slate-200 rounded-lg p-3 text-xs text-slate-700">
+                        <strong>ZK-SNARKs vs ZK-STARKs:</strong> Sistem bukti berbasis <em>pairing</em> (Groth16, PLONK) rentan terhadap algoritma Shor, sedangkan <strong>ZK-STARKs</strong> (berbasis fungsi hash) sudah tahan kuantum hari ini.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mitigasi" class="space-y-6">
+            <div class="border-l-4 border-emerald-600 pl-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Bagian 06 &bull; Panduan Tindakan Terukur</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Langkah Mitigasi Praktis Tanpa Terjebak Kepanikan</h2>
+                <p class="text-slate-600 mt-2 max-w-4xl leading-relaxed">
+                    Pembaruan protokol terdesentralisasi secara historis membutuhkan waktu adopsi 7,5 hingga 8,5 tahun. Kesiapan sejak dini jauh lebih efektif dibandingkan reaksi panik saat gejolak pasar terjadi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="card-elevated p-6 border-t-4 border-t-cyan-600">
+                    <div class="text-2xl mb-3">🛡️</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">Pemegang Aset Individu</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-600">
+                        <li class="flex items-start space-x-2">
+                            <span class="text-cyan-600 font-bold">&check;</span>
+                            <span><strong>Hentikan Address Reuse:</strong> Gunakan alamat penerima baru untuk setiap transaksi masuk.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-cyan-600 font-bold">&check;</span>
+                            <span><strong>Migrasi Simpanan Lama:</strong> Pindahkan dana simpanan jangka panjang dari P2PK, alamat lama yang pernah mengirim, atau Taproot (<code>bc1p</code>) ke alamat SegWit (<code>bc1q</code>) baru.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-cyan-600 font-bold">&check;</span>
+                            <span><strong>Waspada Penipuan:</strong> Abaikan tautan "pembaruan dompet kuantum mendesak" karena BIP-360 masih berstatus draf.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card-elevated p-6 border-t-4 border-t-indigo-600">
+                    <div class="text-2xl mb-3">🏛️</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">Bursa, Kustodian &amp; DeFi</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-600">
+                        <li class="flex items-start space-x-2">
+                            <span class="text-indigo-600 font-bold">&check;</span>
+                            <span><strong>Kebersihan Dompet Panas:</strong> Hilangkan penggunaan ulang alamat penarikan bursa (menyumbang ~1,79 juta BTC eksposur).</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-indigo-600 font-bold">&check;</span>
+                            <span><strong>Perkuat Multisig &amp; Timelock:</strong> Tingkatkan ambang penanda tangan admin kontrak pintar dan wajibkan <em>timelock</em> pada pembaruan proxy.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-indigo-600 font-bold">&check;</span>
+                            <span><strong>Audit Kriptografi:</strong> Lakukan inventarisasi seluruh kunci admin, bridge, dan operator oracle.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card-elevated p-6 border-t-4 border-t-emerald-600">
+                    <div class="text-2xl mb-3">🌐</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">Arsitek Infrastruktur</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-600">
+                        <li class="flex items-start space-x-2">
+                            <span class="text-emerald-600 font-bold">&check;</span>
+                            <span><strong>Crypto Agility:</strong> Pisahkan identitas akun dari algoritma tunggal (pola EIP-8141 Account Abstraction).</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-emerald-600 font-bold">&check;</span>
+                            <span><strong>TLS Hibrida Sekarang:</strong> Aktifkan <code>X25519MLKEM768</code> pada server dan RPC untuk memblokir penyadapan <em>harvest-now, decrypt-later</em>.</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-emerald-600 font-bold">&check;</span>
+                            <span><strong>Siapkan Kapasitas Blok:</strong> Rancang agregasi bukti (seperti leanVM/STARKs) agar ukuran tanda tangan PQC tidak menyumbat jaringan.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <button id="backToTop" aria-label="Kembali ke atas" title="Kembali ke atas" class="no-print fixed bottom-5 right-5 z-40 hidden rounded-full bg-slate-900 text-white shadow-xl border border-slate-700 w-12 h-12 text-xl hover:bg-cyan-700">↑</button>
+
+    <footer class="bg-slate-950 text-slate-400 py-10 px-4 sm:px-6 lg:px-8 border-t border-slate-800 mt-16">
+        <div class="max-w-7xl mx-auto space-y-4 text-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800/80">
+                <div class="space-y-1">
+                    <div class="text-white font-bold text-sm">Author: Fahmi | Independent Researcher</div>
+                    <div class="text-slate-400">Affiliation: Independent Research &bull; Document Type: Independent Research Report</div>
+                </div>
+                <div class="text-cyan-400 font-semibold">
+                    &copy; 2026 Fahmi. All Rights Reserved.
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-slate-500">
+                <div>
+                    Sumber Data Teknis: Laporan NSA PP-26-4956, Google Quantum AI (PRX Quantum 2026), Glassnode, Project Eleven, Global Risk Institute, dan draf BIP-360/361 &amp; EIP-8141.
+                </div>
+                <div>
+                    Visualisasi Data Interaktif &bull; Desember 2026
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigasi mobile, indikator progres baca, dan tombol kembali ke atas.
+        const menuToggle = document.getElementById('mobileMenuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (menuToggle && mobileMenu) {
+            menuToggle.addEventListener('click', () => {
+                const opened = mobileMenu.classList.toggle('open');
+                menuToggle.setAttribute('aria-expanded', String(opened));
+                menuToggle.textContent = opened ? '✕ Tutup' : '☰ Menu';
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.textContent = '☰ Menu';
+            }));
+        }
+        const progressBar = document.getElementById('readingProgress');
+        const backToTop = document.getElementById('backToTop');
+        function updateReadingUI() {
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+            if (progressBar) progressBar.style.width = progress + '%';
+            if (backToTop) backToTop.classList.toggle('hidden', window.scrollY < 500);
+        }
+        window.addEventListener('scroll', updateReadingUI, { passive: true });
+        window.addEventListener('resize', updateReadingUI);
+        updateReadingUI();
+        if (backToTop) backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        function wrapLabel(label, maxLen = 16) {
+            if (typeof label !== 'string' || label.length <= maxLen) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length <= maxLen) {
+                    currentLine = (currentLine + ' ' + word).trim();
+                } else {
+                    if (currentLine) lines.push(currentLine);
+                    currentLine = word;
+                }
+            }
+            if (currentLine) lines.push(currentLine);
+            return lines;
+        }
+
+        const mandatoryTooltipCallback = {
+            title: function(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            }
+        };
+
+        const shorTrace = {
+            x: [2021, 2023, 2026, 2026.7],
+            y: [317000000, 6900000, 500000, 19397],
+            mode: 'lines+markers+text',
+            type: 'scattergl',
+            name: 'Estimasi Qubit Shor (secp256k1)',
+            text: ['Webber 2021 (317 Jt)', 'Litinski 2023 (6,9 Jt)', 'Google 2026 (<500 Rb)', 'IonQ 2026 (19,4 Rb / 25 hr)'],
+            textposition: ['bottom left', 'top right', 'top right', 'bottom left'],
+            textfont: { size: 10, color: '#0369A1' },
+            line: { color: '#0284C7', width: 3 },
+            marker: { size: 10, color: '#0284C7' }
+        };
+
+        const hwTrace = {
+            x: [2025.8, 2026.8, 2027.5, 2029],
+            y: [105, 520, 1040, 10000],
+            mode: 'lines+markers+text',
+            type: 'scattergl',
+            name: 'Qubit Fisik Perangkat Keras',
+            text: ['Google Willow (105)', 'IBM Nighthawk (520)', 'IBM 2-Chip (1.040)', 'Target Starling/Apollo'],
+            textposition: ['top right', 'top left', 'bottom right', 'top left'],
+            textfont: { size: 10, color: '#4F46E5' },
+            line: { color: '#4F46E5', width: 3, dash: 'dot' },
+            marker: { size: 10, color: '#4F46E5', symbol: 'diamond' }
+        };
+
+        Plotly.newPlot('plotlyTrajectory', [shorTrace, hwTrace], {
+            margin: { t: 25, r: 25, b: 45, l: 55 },
+            yaxis: {
+                type: 'log',
+                title: 'Jumlah Qubit Fisik (Log)',
+                gridcolor: '#E2E8F0',
+                range: [1.5, 9]
+            },
+            xaxis: {
+                title: 'Tahun',
+                gridcolor: '#E2E8F0',
+                range: [2020.5, 2029.8]
+            },
+            legend: { orientation: 'h', y: 1.15, x: 0 },
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(248,250,252,0.8)',
+            font: { family: 'Plus Jakarta Sans, sans-serif', size: 11 }
+        }, { displayModeBar: false, responsive: true });
+
+        const qdayCtx = document.getElementById('qdaySurveyChart').getContext('2d');
+        const rawQdayLabels = [
+            'Dalam 5 Tahun (Hingga 2030)',
+            'Dalam 10 Tahun (Hingga 2035)',
+            'Dalam 15 Tahun (Hingga 2040)',
+            'Dalam 20 Tahun (Hingga 2045)'
+        ];
+        new Chart(qdayCtx, {
+            type: 'bar',
+            data: {
+                labels: rawQdayLabels.map(l => wrapLabel(l)),
+                datasets: [
+                    {
+                        label: 'Probabilitas Rata-Rata Batas Bawah (%)',
+                        data: [5, 28, 51, 70],
+                        backgroundColor: '#38BDF8',
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'Probabilitas Rata-Rata Batas Atas (%)',
+                        data: [15, 49, 70, 92],
+                        backgroundColor: '#4F46E5',
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: { display: true, text: 'Estimasi Probabilitas (%)' }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: { callbacks: mandatoryTooltipCallback }
+                }
+            }
+        });
+
+        const btcCtx = document.getElementById('btcExposureChart').getContext('2d');
+        const rawBtcLabels = [
+            'Terlindungi Hash (Alamat Baru & Dormant Hash)',
+            'Paparan Operasional (Address Reuse & Bursa)',
+            'Paparan Struktural (P2PK Era Satoshi & Taproot)'
+        ];
+        new Chart(btcCtx, {
+            type: 'doughnut',
+            data: {
+                labels: rawBtcLabels.map(l => wrapLabel(l)),
+                datasets: [{
+                    data: [68.8, 21.6, 9.6],
+                    backgroundColor: ['#0284C7', '#F59E0B', '#EF4444'],
+                    borderWidth: 2,
+                    borderColor: '#FFFFFF'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '62%',
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: { callbacks: mandatoryTooltipCallback }
+                }
+            }
+        });
+
+        const addressData = {
+            p2pk: {
+                title: 'P2PK (Pay-to-Public-Key) — Paparan Struktural Tinggi',
+                badge: 'RISIKO AT-REST: TINGGI',
+                badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+                titleClass: 'text-rose-400',
+                desc: 'Format asli Bitcoin tahun 2009–2010 yang menanamkan kunci publik mentah secara langsung di dalam output transaksi. Sekitar 1,72 juta BTC (termasuk koin penambang awal era Satoshi) berada di sini dan dapat diserang tanpa batas waktu begitu CRQC tersedia.',
+                pubkey: 'Terbuka Permanen On-Chain',
+                window: 'Tak Terbatas (At-Rest)',
+                action: 'Pindahkan ke bc1q Baru'
+            },
+            p2pkh_reused: {
+                title: 'P2PKH / SegWit Reused — Paparan Operasional',
+                badge: 'RISIKO AT-REST: TINGGI',
+                badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+                titleClass: 'text-amber-400',
+                desc: 'Alamat ber-hash yang seharusnya aman menjadi rentan permanen begitu pemilik mengirim transaksi keluar lalu menerima dana kembali di alamat yang sama. Menyumbang >4,1 juta BTC paparan (termasuk 1,79 juta BTC saldo bursa).',
+                pubkey: 'Terungkap Setelah Transaksi Keluar Pertama',
+                window: 'Tak Terbatas (At-Rest)',
+                action: 'Hentikan Reuse & Pindah Saldo'
+            },
+            p2tr: {
+                title: 'Taproot / P2TR (bc1p...) — Paparan Struktural Modern',
+                badge: 'RISIKO AT-REST: TINGGI',
+                badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+                titleClass: 'text-amber-400',
+                desc: 'Diaktifkan tahun 2021 demi efisiensi dan privasi, Taproot menanamkan tweaked public key Schnorr 32-byte secara langsung di dalam scriptPubKey sehingga kunci publik langsung terlihat on-chain sebelum koin dibelanjakan (~198 ribu BTC).',
+                pubkey: 'Langsung Terlihat di Output (Key-Path)',
+                window: 'Tak Terbatas (At-Rest)',
+                action: 'Gunakan bc1q untuk Simpanan Dingin'
+            },
+            p2wpkh: {
+                title: 'SegWit v0 Baru (bc1q...) — Aman Saat Diam (At-Rest)',
+                badge: 'RISIKO AT-REST: AMAN',
+                badgeClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+                titleClass: 'text-cyan-400',
+                desc: 'Selama tidak pernah dipakai ulang untuk menerima dana setelah transaksi keluar, kunci publik tersembunyi di balik hash SHA-256 + RIPEMD-160. Hanya terekspos sesaat di mempool ketika koin dibelanjakan.',
+                pubkey: 'Tersembunyi di Balik Fungsi Hash',
+                window: 'Jendela Mempool (~10–20 Menit)',
+                action: 'Praktik Terbaik Saat Ini'
+            },
+            p2mr: {
+                title: 'Draf BIP-360 (P2MR) — Menghapus Key-Path Taproot',
+                badge: 'MITIGASI TAHAP 1',
+                badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+                titleClass: 'text-emerald-400',
+                desc: 'Digabungkan ke repositori BIP pada Feb 2026, P2MR memodifikasi Taproot dengan menghapus jalur key-path spend sehingga kunci publik tidak pernah muncul on-chain sebelum belanja, sekaligus menyiapkan wadah skrip pasca-kuantum.',
+                pubkey: 'Tersembunyi di Merkle Root',
+                window: 'Jendela Mempool (Sambil Menunggu PQC)',
+                action: 'Menunggu Aktivasi Soft Fork (~2028)'
+            },
+            p2mr_pqc: {
+                title: 'P2MR + Tanda Tangan Pasca-Kuantum — Perlindungan Penuh',
+                badge: 'TAHAN KUANTUM PENUH',
+                badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+                titleClass: 'text-emerald-400',
+                desc: 'Kombinasi komitmen Merkle P2MR dengan skema tanda tangan tahan kuantum (seperti SHRINCS, Falcon, atau ML-DSA) menutup baik risiko at-rest maupun risiko pembajakan transaksi di mempool.',
+                pubkey: 'Kriptografi Lattice / Hash Murni',
+                window: 'Aman dari Algoritma Shor',
+                action: 'Target Peta Jalan Jangka Panjang'
+            }
+        };
+
+        document.querySelectorAll('.addr-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.addr-btn').forEach(b => {
+                    b.classList.remove('border-2', 'border-rose-500', 'bg-rose-50', 'border-cyan-500', 'bg-cyan-50');
+                    b.classList.add('border', 'border-slate-200', 'bg-white');
+                });
+                btn.classList.remove('border', 'border-slate-200', 'bg-white');
+                btn.classList.add('border-2', 'border-cyan-500', 'bg-cyan-50');
+
+                const info = addressData[btn.dataset.addr];
+                const titleEl = document.getElementById('addrTitle');
+                const badgeEl = document.getElementById('addrBadge');
+                titleEl.textContent = info.title;
+                titleEl.className = 'text-base sm:text-lg font-bold ' + info.titleClass;
+                badgeEl.textContent = info.badge;
+                badgeEl.className = 'px-3 py-1 text-xs font-bold rounded-full border ' + info.badgeClass;
+                document.getElementById('addrDesc').textContent = info.desc;
+                document.getElementById('addrPubkey').textContent = info.pubkey;
+                document.getElementById('addrWindow').textContent = info.window;
+                document.getElementById('addrAction').textContent = info.action;
+            });
+        });
+
+        const pqcSchemes = {
+            ecdsa: { name: 'ECDSA (secp256k1)', witness: 104, ratio: '1,0x (Baseline)', note: 'Standar lama Bitcoin saat ini. Sangat ringkas (104 B witness), tetapi rentan penuh terhadap algoritma Shor.' },
+            schnorr: { name: 'Schnorr (Taproot)', witness: 96, ratio: '0,9x vs ECDSA', note: 'Lebih ringkas dari ECDSA, namun mengekspos kunci publik secara permanen pada jalur key-path.' },
+            shrincs: { name: 'SHRINCS (Stateful)', witness: 356, ratio: '3,4x vs ECDSA', note: 'Usulan peneliti Blockstream (Agt 2026) berbasis SHA-256 murni; menuntut disiplin state dompet agar tidak terjadi pemakaian ulang indeks.' },
+            falcon: { name: 'FN-DSA / Falcon-512', witness: 1563, ratio: '15,0x vs ECDSA', note: 'Falcon-512 menghasilkan tanda tangan PQ paling ringkas (666 B), tetapi aritmetika floating-point-nya rumit diimplementasikan secara aman pada hardware wallet.' },
+            mldsa44: { name: 'ML-DSA-44 (FIPS 204)', witness: 3732, ratio: '35,9x vs ECDSA', note: 'Standar utama NIST berbasis lattice (Level 2). Verifikasi sangat cepat namun memangkas TPS Bitcoin hingga 87%.' },
+            mldsa65: { name: 'ML-DSA-65 (FIPS 204)', witness: 5261, ratio: '50,6x vs ECDSA', note: 'Rekomendasi keamanan komersial NIST Level 3; ukuran witness 5,2 KB menurunkan kapasitas blok menjadi 701 transaksi.' },
+            slhdsa: { name: 'SLH-DSA-128s (FIPS 205)', witness: 7888, ratio: '75,8x vs ECDSA', note: 'Keamanan berbasis hash paling konservatif tanpa asumsi lattice, tetapi ukuran 7,8 KB memangkas kapasitas jaringan >93%.' }
+        };
+
+        const pqcChartCtx = document.getElementById('pqcThroughputChart').getContext('2d');
+        const pqcKeys = Object.keys(pqcSchemes);
+        const pqcLabels = pqcKeys.map(k => wrapLabel(pqcSchemes[k].name));
+        const pqcTpsValues = pqcKeys.map(k => {
+            const maxTx = Math.floor(4000000 / (440 + pqcSchemes[k].witness));
+            return Number((maxTx / 600).toFixed(2));
+        });
+
+        const pqcChart = new Chart(pqcChartCtx, {
+            type: 'bar',
+            data: {
+                labels: pqcLabels,
+                datasets: [{
+                    label: 'Estimasi TPS Maksimum',
+                    data: pqcTpsValues,
+                    backgroundColor: pqcKeys.map(k => k === 'falcon' ? '#06B6D4' : '#3B82F6'),
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Transaksi per Detik (TPS)' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: mandatoryTooltipCallback }
+                }
+            }
+        });
+
+        function updatePqcSimulator() {
+            const selectedKey = document.getElementById('pqcSelect').value;
+            const alloc = parseFloat(document.getElementById('allocSelect').value);
+            const scheme = pqcSchemes[selectedKey];
+
+            const maxTxPerBlock = Math.floor(4000000 / (440 + scheme.witness));
+            const maxTps = (maxTxPerBlock / 600).toFixed(2);
+            const totalBlocksNeeded = 190000000 / (maxTxPerBlock * alloc);
+            const daysNeeded = Math.round(totalBlocksNeeded / 144);
+
+            document.getElementById('simWitness').textContent = scheme.witness.toLocaleString('id-ID') + ' B';
+            document.getElementById('simRatio').textContent = scheme.ratio;
+            document.getElementById('simTps').textContent = maxTps.replace('.', ',') + ' TPS';
+            document.getElementById('simTxBlock').textContent = maxTxPerBlock.toLocaleString('id-ID') + ' Tx / Blok';
+            document.getElementById('simDays').textContent = daysNeeded.toLocaleString('id-ID') + ' Hari';
+            document.getElementById('simNote').textContent = scheme.note;
+
+            pqcChart.data.datasets[0].backgroundColor = pqcKeys.map(k => k === selectedKey ? '#06B6D4' : '#94A3B8');
+            pqcChart.update();
+        }
+
+        document.getElementById('pqcSelect').addEventListener('change', updatePqcSimulator);
+        document.getElementById('allocSelect').addEventListener('change', updatePqcSimulator);
+        updatePqcSimulator();
+
+        const sysCtx = document.getElementById('systemicRiskChart').getContext('2d');
+        const rawSysLabels = [
+            'Multisig Admin Stablecoin & RWA',
+            'Jembatan Lintas Rantai (Bridges)',
+            'Operator Oracle Harga DeFi',
+            'Bukti ZK-SNARKs (Pairing)',
+            'Validator PoS (BLS12-381)',
+            'Bukti ZK-STARKs (Hash)',
+            'Mining PoW (SHA-256 Grover)'
+        ];
+        new Chart(sysCtx, {
+            type: 'bar',
+            data: {
+                labels: rawSysLabels.map(l => wrapLabel(l)),
+                datasets: [{
+                    label: 'Skor Risiko Kuantum Sistemik (1-10)',
+                    data: [9.5, 9.0, 8.5, 7.8, 7.5, 2.0, 1.5],
+                    backgroundColor: [
+                        '#E11D48',
+                        '#F43F5E',
+                        '#FB7185',
+                        '#F59E0B',
+                        '#FBBF24',
+                        '#10B981',
+                        '#0284C7'
+                    ],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 10,
+                        title: { display: true, text: 'Tingkat Kerentanan & Dampak Sistemik' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: mandatoryTooltipCallback }
+                }
+            }
+        });
+
+        document.querySelectorAll('.chain-filter').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.chain-filter').forEach(b => {
+                    b.classList.remove('bg-slate-900', 'text-white');
+                    b.classList.add('bg-slate-100', 'text-slate-700');
+                });
+                btn.classList.remove('bg-slate-100', 'text-slate-700');
+                btn.classList.add('bg-slate-900', 'text-white');
+
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('#chainTableBody tr').forEach(row => {
+                    if (filter === 'all' || row.dataset.status === filter) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
